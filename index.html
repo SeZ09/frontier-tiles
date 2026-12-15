@@ -581,7 +581,7 @@ async function duel(title,c,{need:n,miss},secs,o={}){let y=0,w=0;$('who').textCo
 // one encounter = the bite you chose, then back to the map
 async function fight(c){const g=G(),P=plan(c,S.pct),big=P.k>1;bump(S.log,big?'big':'normal');let n=0,y=0,fails=0,quit=false,ctl;const marks=[];
  $('meter').hidden=false;meter(c);msg(big?`Mistakes cost ${Math.round(P.extra*100)}% more. All right: bonus!`:'',1);$('retreat').hidden=true;
- const row=()=>$('dots').innerHTML=big?Array.from({length:P.k},(_,i)=>`<i class="${marks[i]===undefined?'':marks[i]?'y':'n'}"></i>`).join(''):'';row();$('play').hidden=false;$('play').classList.toggle('big',big);if(S.tips.includes('tap'))tip('q');
+ const row=()=>$('dots').innerHTML=big?Array.from({length:P.k},(_,i)=>`<i class="${marks[i]===undefined?'':marks[i]?'y':'n'}"></i>`).join(''):'';row();$('play').hidden=false;$('play').classList.toggle('big',big);setTimeout(()=>{if(!$('play').hidden)tip('q')},320);
  while(n<P.k&&!held(c)&&S.home>0){const vote=!!g.vote&&S.ans%g.vote===g.vote-1;$('game').className=vote?'vote':'';if(vote)msg('Voting time! Double or nothing',1);
   const canSwap=g.swap&&!S.swapped.includes(c),canQuit=big&&fails>=P.out;$('swap').hidden=!canSwap;$('retreat').hidden=!canQuit;$('foot').hidden=!canSwap&&!canQuit;$('swap').onclick=()=>ctl('swap');$('retreat').onclick=()=>ctl('quit');
   const r=await askOne(c,seconds(c),{onCtl:f=>ctl=f});
