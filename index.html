@@ -511,7 +511,7 @@ async function upgrade(keep){const keys=Object.keys(POWERS).filter(k=>keep.lv[k]
 
 /* ---------- tips: a short tutorial, each one shows once ---------- */
 const TIPS={tap:['Tap a land to attack it. Glowing lands are in reach.','opts'],q:['Right answers take land. Mistakes lose some.','play'],size:['Feeling brave? Drag this to attack for more at once. More risk, but a perfect attack earns a bonus.','size'],card:['A power-up! Tap it to see what it does.','hand'],ob:['A revolt! Deal with it before the timer runs out.','opts']};
-let tipT=0;function tip(id){if(S.tips.includes(id)||!$('tip').hidden)return false;S.tips.push(id);save();const[t,el]=TIPS[id],r=$(el).getBoundingClientRect(),b=$('tip');b.querySelector('span').textContent=t;b.hidden=false;b.style.bottom=innerHeight-r.top+12+'px';tipT=performance.now();tone(880,.12,'triangle',.08,1.3);return true}
+let tipT=0;function tip(id){if(S.tips.includes(id)||!$('tip').hidden)return false;S.tips.push(id);save();const[t,el]=TIPS[id],r=$(el).getBoundingClientRect(),b=$('tip');b.querySelector('span').textContent=t;b.hidden=false;b.style.bottom=(el==='play'?$(el).offsetHeight:innerHeight-r.top)+12+'px';tipT=performance.now();tone(880,.12,'triangle',.08,1.3);return true}
 addEventListener('pointerdown',()=>{if(performance.now()-tipT>350)$('tip').hidden=true},true);
 
 /* ---------- cards ---------- */
